@@ -1,0 +1,12 @@
+User-agent: *
+Allow: /
+Disallow: /invite/
+Disallow: /party/
+Disallow: /rolling-paper/
+Disallow: /archive
+Disallow: /mypage
+Disallow: /oauth/
+Disallow: /create-party
+Disallow: /create-rolling-paper
+
+Sitemap: https://hapalin.com/sitemap.xml
