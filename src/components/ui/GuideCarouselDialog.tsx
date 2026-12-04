@@ -5,6 +5,7 @@ import type { Swiper as SwiperInstance } from 'swiper';
 
 import { CloseIcon } from '@/components/ui/icons/CloseIcon';
 import { H4, L2 } from '@/components/ui/Typography';
+import { trackEvent, type OnboardingAction, type OnboardingEventPrefix } from '@/lib/analytics';
 
 export interface GuideCarouselItem {
   imageSrc: string;
@@ -16,6 +17,8 @@ interface GuideCarouselDialogProps {
   items: GuideCarouselItem[];
   onClose: () => void;
   ariaLabel?: string;
+  /** 지정하면 열림·다음·닫기 등 행동을 분석 이벤트로 보낸다 */
+  eventPrefix?: OnboardingEventPrefix;
 }
 
 export function GuideCarouselDialog({ isOpen, ...props }: GuideCarouselDialogProps) {
@@ -27,11 +30,29 @@ function GuideCarouselDialogContent({
   items,
   onClose,
   ariaLabel = '이용 가이드',
+  eventPrefix,
 }: Omit<GuideCarouselDialogProps, 'isOpen'>) {
   const closeButtonRef = useRef<HTMLButtonElement>(null);
   const [swiper, setSwiper] = useState<SwiperInstance | null>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const isLast = activeIndex === items.length - 1;
+
+  // 몇 번째 장에서 어떤 행동을 했는지 보낸다. step은 1부터 센다
+  const track = (action: OnboardingAction, step = activeIndex + 1) => {
+    if (!eventPrefix) return;
+    trackEvent(`${eventPrefix}_${action}`, { [`${eventPrefix}_step`]: step });
+  };
+
+  const closeWith = (action: OnboardingAction) => {
+    track(action);
+    onClose();
+  };
+
+  useEffect(() => {
+    track('view', 1);
+    // 열릴 때 한 번만 보낸다
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   // 열릴 때 닫기 버튼으로 포커스를 옮기고, 닫힐 때 직전 포커스 요소로 복원
   useEffect(() => {
@@ -44,18 +65,19 @@ function GuideCarouselDialogContent({
 
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if (e.key === 'Escape') onClose();
+      if (e.key === 'Escape') closeWith('outside');
     };
 
     document.addEventListener('keydown', handleKeyDown);
     return () => document.removeEventListener('keydown', handleKeyDown);
-  }, [onClose]);
+  });
 
   const handleNext = () => {
     if (isLast) {
-      onClose();
+      closeWith('complete');
       return;
     }
+    track('next');
     swiper?.slideNext();
   };
 
@@ -66,14 +88,18 @@ function GuideCarouselDialogContent({
       aria-label={ariaLabel}
       className="guide-carousel-fade-in fixed inset-0 z-120 flex items-center justify-center"
     >
-      <div role="presentation" className="absolute inset-0 bg-black/75" onClick={onClose} />
+      <div
+        role="presentation"
+        className="absolute inset-0 bg-black/75"
+        onClick={() => closeWith('outside')}
+      />
       <div className="relative flex flex-col items-end gap-2">
         <button
           ref={closeButtonRef}
           type="button"
           aria-label="닫기"
           className="cursor-pointer p-1 text-white"
-          onClick={onClose}
+          onClick={() => closeWith('close')}
         >
           <CloseIcon />
         </button>
@@ -99,7 +125,11 @@ function GuideCarouselDialogContent({
             ))}
           </Swiper>
           <div className="mt-auto flex items-center justify-between px-5 pb-5">
-            <button type="button" className="w-12 max-w-12 cursor-pointer" onClick={onClose}>
+            <button
+              type="button"
+              className="w-12 max-w-12 cursor-pointer"
+              onClick={() => closeWith('skip')}
+            >
               <L2 className="text-blue-100">건너뛰기</L2>
             </button>
             <div className="flex items-center gap-1.5">
