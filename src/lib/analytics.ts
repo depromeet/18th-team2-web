@@ -35,8 +35,11 @@ export const initGA = () => {
   if (!canUseGA() || window.gtag) return;
 
   window.dataLayer = window.dataLayer ?? [];
-  window.gtag = (...args: unknown[]) => {
-    window.dataLayer?.push(args);
+  // gtag.js는 dataLayer에 arguments 객체로 들어온 명령만 처리하고 일반 배열은 무시한다.
+  // 배열로 넣으면 config·event가 전부 무시돼 GA에 데이터가 하나도 안 들어간다
+  window.gtag = function gtag() {
+    // eslint-disable-next-line prefer-rest-params
+    window.dataLayer?.push(arguments);
   };
 
   const script = document.createElement('script');
