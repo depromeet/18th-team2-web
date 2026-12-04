@@ -4,12 +4,22 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <link rel="icon" type="image/x-icon" href="/favicon.ico" />
-    <title>HAPALIN</title>
-    <meta name="description" content="짧고 가볍게 함께 축하할 수 있는 온라인 생일파티 서비스" />
+    <title>해파링(HAPALIN) - 온라인 생일파티 · 롤링페이퍼</title>
+    <meta
+      name="description"
+      content="멀리 있는 친구 생일, 링크 하나로 함께 축하하세요. 해파링은 실시간 온라인 생일파티와 롤링페이퍼를 만들 수 있는 서비스예요. 참여자는 로그인 없이 바로 참여할 수 있어요."
+    />
+    <link rel="canonical" href="https://hapalin.com/" />
+
+    <!-- 검색엔진 사이트 소유 확인 -->
+    <meta name="google-site-verification" content="AYviI6dMwhFelkixkO1XQLAoKdve7QHY2D9Oyq74_vw" />
+    <meta name="naver-site-verification" content="13189755916b064060b786c56dda9ede8b79ef1c" />
 
     <!-- Open Graph -->
     <meta property="og:type" content="website" />
-    <meta property="og:title" content="HAPALIN" />
+    <meta property="og:site_name" content="해파링" />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:title" content="해파링(HAPALIN) - 온라인 생일파티 · 롤링페이퍼" />
     <meta
       property="og:description"
       content="짧고 가볍게 함께 축하할 수 있는 온라인 생일파티 서비스"
@@ -19,15 +29,48 @@
 
     <!-- Twitter(X) -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="HAPALIN" />
+    <meta name="twitter:title" content="해파링(HAPALIN) - 온라인 생일파티 · 롤링페이퍼" />
     <meta
       name="twitter:description"
       content="짧고 가볍게 함께 축하할 수 있는 온라인 생일파티 서비스"
     />
     <meta name="twitter:image" content="https://hapalin.com/og-image.png" />
+
+    <!-- 구조화 데이터: 검색엔진이 "해파링"을 이 사이트로 인식하도록 -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "WebApplication",
+        "name": "해파링",
+        "alternateName": ["HAPALIN", "Hapalin"],
+        "url": "https://hapalin.com/",
+        "description": "실시간 온라인 생일파티와 롤링페이퍼를 만들 수 있는 서비스",
+        "applicationCategory": "SocialNetworkingApplication",
+        "operatingSystem": "Web",
+        "inLanguage": "ko",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "KRW" }
+      }
+    </script>
   </head>
   <body>
-    <div id="root"></div>
+    <!--
+      JS를 실행하지 않는 검색 봇(특히 네이버)용 정적 소개 문구.
+      createRoot().render()가 마운트되면 이 내용은 교체되므로 실제 화면에는 보이지 않음.
+    -->
+    <div id="root">
+      <main>
+        <h1>해파링 - 온라인 생일파티 · 롤링페이퍼</h1>
+        <p>직접 만나지 못하는 친구의 생일, 링크 하나로 함께 축하하세요.</p>
+        <h2>실시간 온라인 생일파티</h2>
+        <p>
+          시간을 정하고 캐릭터를 고른 뒤 초대장을 공유하면, 친구들이 해파리 캐릭터로 모여 축하 노래,
+          촛불 끄기, 박 터뜨리기를 함께해요. 약 5분이면 끝나는 짧고 가벼운 파티예요.
+        </p>
+        <h2>롤링페이퍼</h2>
+        <p>날짜를 정해 여러 사람의 생일 축하 메시지를 모아 선물하세요.</p>
+        <p>참여자는 로그인 없이 링크로 바로 참여할 수 있어요.</p>
+      </main>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>
