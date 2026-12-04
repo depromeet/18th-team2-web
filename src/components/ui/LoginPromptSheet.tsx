@@ -2,6 +2,7 @@ import { useEffect, useState, type ReactNode } from 'react';
 import kakaoIcon from '@/assets/icons/icon-kakao.svg';
 import { CloseIcon } from '@/components/ui/icons/CloseIcon';
 import { B1, H3 } from '@/components/ui/Typography';
+import { trackEvent, type AnalyticsEventName } from '@/lib/analytics';
 import { redirectToKakaoLogin } from '@/services/auth';
 
 interface LoginPromptSheetProps {
@@ -11,6 +12,8 @@ interface LoginPromptSheetProps {
   /** 지정하면 "{titlePrefix} 로그인이 필요해요" 대신 이 제목만 보여준다 */
   title?: ReactNode;
   description?: string;
+  /** 카카오 로그인 버튼을 누를 때 보낼 분석 이벤트 이름 */
+  loginEventName?: AnalyticsEventName;
 }
 
 export function LoginPromptSheet({
@@ -19,6 +22,7 @@ export function LoginPromptSheet({
   titlePrefix = '파티를 만들기 위해서는',
   title,
   description,
+  loginEventName,
 }: LoginPromptSheetProps) {
   const [isAnimatedOpen, setIsAnimatedOpen] = useState(false);
 
@@ -65,7 +69,10 @@ export function LoginPromptSheet({
           <button
             type="button"
             className="rounded-btn-lg text-body-1 flex h-14 w-full items-center justify-center gap-1 bg-[#FEE500] font-semibold text-[#191919]"
-            onClick={redirectToKakaoLogin}
+            onClick={() => {
+              if (loginEventName) trackEvent(loginEventName);
+              redirectToKakaoLogin();
+            }}
           >
             <img src={kakaoIcon} alt="" className="h-5 w-5" />
             카카오로 3초만에 시작하기

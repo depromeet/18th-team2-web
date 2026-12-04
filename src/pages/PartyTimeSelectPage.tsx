@@ -16,6 +16,7 @@ import { HighlightPill } from '@/components/party-create/HighlightPill';
 import { InvitationCard } from '@/components/party-create/InvitationCard';
 import { LivePartyOnboarding } from '@/components/party-create/LivePartyOnboarding';
 import { LoginPromptSheet } from '@/components/ui/LoginPromptSheet';
+import { ANALYTICS_EVENTS, trackEvent } from '@/lib/analytics';
 import { StackedInvitationBackdrop } from '@/components/party-create/StackedInvitationBackdrop';
 import { PARTY_DURATION_MINUTES } from '@/constants/partyCreate';
 import { ROUTES } from '@/constants/routes';
@@ -293,6 +294,8 @@ export default function PartyTimeSelectPage() {
   };
 
   const handleCreateParty = () => {
+    trackEvent(ANALYTICS_EVENTS.partyCreateClick, { logged_in: isAuthenticated });
+
     if (!isAuthenticated) {
       saveTimeSelectDraft({
         selectedDate: hasSelectedDate ? selectedDate.toISOString() : null,
@@ -489,6 +492,7 @@ export default function PartyTimeSelectPage() {
       <LivePartyOnboarding />
       <LoginPromptSheet
         titlePrefix="주인공으로 파티에 입장하려면"
+        loginEventName={ANALYTICS_EVENTS.partyKakaoLoginClick}
         isOpen={loginPromptMode !== null}
         onClose={handleCloseLoginPrompt}
         title={loginPromptMode === 'resume' ? '이어서 로그인할까요?' : undefined}

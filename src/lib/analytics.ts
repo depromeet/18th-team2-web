@@ -58,8 +58,41 @@ export const trackPageView = (pagePath: string, pageLocation: string) => {
   });
 };
 
-export const trackEvent = (eventName: string, params?: Record<string, unknown>) => {
-  if (!canUseGA() || !window.gtag) return;
+// Clarity 퍼널 단계로 쓰는 이벤트 이름. Clarity 대시보드 퍼널 설정에 이 값을 그대로 입력한다
+export const ANALYTICS_EVENTS = {
+  partyCreateClick: 'party_create_click',
+  partyKakaoLoginClick: 'party_kakao_login_click',
+  rollingPaperCreateClick: 'rolling_paper_create_click',
+  rollingPaperKakaoLoginClick: 'rolling_paper_kakao_login_click',
+} as const;
 
-  window.gtag('event', eventName, params);
+// 온보딩(가이드 캐러셀) 이벤트 접두어. `${prefix}_view` 처럼 행동 이름을 붙여 보낸다
+export const ONBOARDING_EVENT_PREFIX = {
+  party: 'party_onboarding',
+  rollingPaper: 'rolling_paper_onboarding',
+} as const;
+
+export type OnboardingEventPrefix =
+  (typeof ONBOARDING_EVENT_PREFIX)[keyof typeof ONBOARDING_EVENT_PREFIX];
+
+/**
+ * view: 온보딩이 뜸 / next: 다음 클릭 / complete: 마지막 장 시작하기 클릭
+ * close: X 클릭 / skip: 건너뛰기 클릭 / outside: 배경 클릭·ESC
+ */
+export type OnboardingAction = 'view' | 'next' | 'complete' | 'close' | 'skip' | 'outside';
+
+export type AnalyticsEventName = (typeof ANALYTICS_EVENTS)[keyof typeof ANALYTICS_EVENTS];
+
+// GA에는 이벤트와 파라미터를, Clarity에는 이벤트 이름과 문자열 파라미터(커스텀 태그)를 보낸다
+export const trackEvent = (eventName: string, params?: Record<string, unknown>) => {
+  if (canUseClarity() && window.clarity) {
+    Object.entries(params ?? {}).forEach(([key, value]) => {
+      if (value !== undefined && value !== null) window.clarity?.('set', key, String(value));
+    });
+    window.clarity('event', eventName);
+  }
+
+  if (canUseGA() && window.gtag) {
+    window.gtag('event', eventName, params);
+  }
 };

@@ -6,6 +6,7 @@ import { Button } from '@/components/ui/Button';
 import { Loading } from '@/components/ui/Loading';
 import { PageHeader } from '@/components/ui/PageHeader';
 import { LoginPromptSheet } from '@/components/ui/LoginPromptSheet';
+import { ANALYTICS_EVENTS, trackEvent } from '@/lib/analytics';
 import { H1, L1 } from '@/components/ui/Typography';
 import { DatePickerPopover } from '@/components/party-create/DatePickerPopover';
 import { EditableNamePill } from '@/components/party-create/EditableNamePill';
@@ -129,6 +130,8 @@ export default function RollingPaperCreateSetupPage() {
 
   const handleCreateRollingPaper = () => {
     if (!hostName) return;
+
+    trackEvent(ANALYTICS_EVENTS.rollingPaperCreateClick, { logged_in: isAuthenticated });
 
     if (!isAuthenticated) {
       saveRollingPaperSetupDraft({
@@ -316,6 +319,7 @@ export default function RollingPaperCreateSetupPage() {
       <RollingPaperOnboarding />
       <LoginPromptSheet
         titlePrefix="롤링페이퍼를 나만 보려면"
+        loginEventName={ANALYTICS_EVENTS.rollingPaperKakaoLoginClick}
         isOpen={loginPromptMode !== null}
         onClose={handleCloseLoginPrompt}
         title={loginPromptMode === 'resume' ? '이어서 로그인할까요?' : undefined}

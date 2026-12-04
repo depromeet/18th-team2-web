@@ -5,6 +5,7 @@ import livePartyOnboardingFourthImage from '@/assets/images/create-party/live-pa
 import { GuideCarouselDialog, type GuideCarouselItem } from '@/components/ui/GuideCarouselDialog';
 import { LIVE_PARTY_ONBOARDING_SEEN_KEY } from '@/constants/partyCreate';
 import { useGuideSeenOnce } from '@/hooks/useGuideSeenOnce';
+import { ONBOARDING_EVENT_PREFIX } from '@/lib/analytics';
 
 const PARTY_ONBOARDING_ITEMS: GuideCarouselItem[] = [
   {
@@ -31,6 +32,7 @@ export function LivePartyOnboarding() {
       items={PARTY_ONBOARDING_ITEMS}
       onClose={close}
       ariaLabel="실시간 파티 만들기 가이드"
+      eventPrefix={ONBOARDING_EVENT_PREFIX.party}
     />
   );
 }
